@@ -1,0 +1,1214 @@
+// Story Submission Form Handler
+        const storyForm = document.getElementById('storySubmissionForm');
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('storyFile');
+
+        // File upload drag & drop functionality
+        fileUpload.addEventListener('click', () => fileInput.click());
+        
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+        
+        fileUpload.addEventListener('dragleave', () =><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurgu Evrenler - Yaratıcı Zihinlerin Platformu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #764ba2;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #764ba2;
+            background: rgba(118, 75, 162, 0.1);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav ul li a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0 5%;
+            gap: 4rem;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-btn {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.3);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(243, 156, 18, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 400px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        /* Story Submission Section */
+        .story-submission {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-submission::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.05)"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -20px) rotate(180deg); }
+        }
+
+        .submission-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .submission-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .submission-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .submission-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .submission-form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .story-form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            border: 2px dashed #764ba2;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(118, 75, 162, 0.05);
+        }
+
+        .file-upload:hover {
+            background: rgba(118, 75, 162, 0.1);
+            border-color: #f39c12;
+        }
+
+        .file-upload.dragover {
+            background: rgba(243, 156, 18, 0.1);
+            border-color: #f39c12;
+            transform: scale(1.02);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .upload-text {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.3);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(243, 156, 18, 0.4);
+        }
+
+        .submission-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .info-text h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .info-text p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* AI Analysis Preview */
+        .ai-preview {
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .preview-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .preview-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .analysis-chart {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .chart-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            min-width: 100px;
+        }
+
+        .chart-bar {
+            width: 60px;
+            height: 100px;
+            background: linear-gradient(to top, #f39c12, #e67e22);
+            margin: 0 auto 0.5rem;
+            border-radius: 30px 30px 5px 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, #27ae60, #2ecc71);
+            border-radius: 30px 30px 5px 5px;
+            transition: height 2s ease;
+        }
+
+        /* Interactive Story Gallery */
+        .story-gallery {
+            padding: 5rem 5% 3rem;
+            background: #f8f9fa;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-header h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: white;
+            color: #666;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(118, 75, 162, 0.3);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .story-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .story-card:hover .story-image::before {
+            left: 100%;
+        }
+
+        .story-content {
+            padding: 1.5rem;
+        }
+
+        .story-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .story-author {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-excerpt {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .story-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .story-rating {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #f39c12;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .about-us {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .circular-image {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.3);
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 600px;
+            text-align: justify;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .features p {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Alternating Content Sections */
+        .content-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .content-section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .content-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-reverse {
+            flex-direction: row-reverse;
+        }
+
+        .content-image {
+            flex: 1;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .content-text {
+            flex: 1;
+        }
+
+        .content-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .content-text p {
+            font-size: 1.1rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 5rem 5%;
+            background: #2c3e50;
+            color: white;
+        }
+
+        .team-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .team-section h3 {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .profile-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .profile:hover {
+            transform: scale(1.1);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .pricing-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .pricing-section h3 {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: #666;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: #f1c40f;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(241, 196, 15, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .price-card h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-card ul {
+            list-style: none;
+        }
+
+        .price-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(44, 62, 80, 0.2);
+            color: #2c3e50;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 5%;
+            background: #f8f9fa;
+        }
+
+        .faq-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .faq-section h3 {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: #666;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .faq-item h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .faq-item p {
+            color: #555;
+            text-align: justify;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .contact-text p {
+            font-size: 1.1rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        .contact-map {
+            flex: 1;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            padding: 0.3rem 0;
+        }
+
+        .footer-section ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #f39c12;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-container, .content-container, .contact-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .content-reverse {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .profile-grid {
+                gap: 1rem;
+            }
+
+            .profile {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">KURGU EVRENLERİ</a>
+        <ul>
+            <li><a href="#about">Hakkımızda</a></li>
+            <li><a href="#submission">Kurgu Gönder</a></li>
+            <li><a href="#gallery">Kurgu Galerisi</a></li>
+            <li><a href="#features">Özellikler</a></li>
+            <li><a href="#team">Ekip</a></li>
+            <li><a href="#pricing">Hizmetler</a></li>
+            <li><a href="#faq">SSS</a></li>
+            <li><a href="#contact">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Yaratıcı Zihinlerin Kurgu Evreni</h1>
+            <p>Tolkien'in açtığı yolda, yapay zeka destekli platformumuzla kurgu dünyalarınızı keşfedin, geliştirin ve okuyucularla buluşturun.</p>
+            <button class="hero-btn">Kurgu Yolculuğuna Başla</button>
+        </div>
+        <div class="hero-image">
+            📚 Sonsuz Kurgu Evrenleri
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about-us" id="about">
+        <div class="about-container">
+            <div class="circular-image">
+                🌟 Tolkien'den İlham
+            </div>
+            <div class="about-text">
+                <h2>Kurgu Dünyasında Yeni Bir Çağ</h2>
+                <p>J.R.R. Tolkien'in Orta Dünya ile başlattığı fantastik kurgu devrimi, günümüzde yeni bir boyut kazanıyor. Yaratıcı zihinlerin eserlerinin kaybolmaması, her kurgunun hak ettiği değeri bulması için yapay zeka destekli platformumuz ile yazarları ve okuyucuları bir araya getiriyoruz. 21. yüzyılın imkanları ile kurgu dünyasının gelişimine katkı sağlıyoruz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Platform Özelliklerimiz</h2>
+        <p>Kurgu evrenleri için geliştirilmiş özel özellikler</p>
+        <div class="grid-container">
+            <div class="feature-card">
+                <h3>🤖 Yapay Zeka Analizi</h3>
+                <p>Kurgunuzu farklı okuyucu perspektiflerinden analiz eden gelişmiş yapay zeka sistemi</p>
+            </div>
+            <div class="feature-card">
+                <h3>📖 Beğeni Sistemi</h3>
+                <p>Okuyucu beğenilerini ölçen ve kurgularınızı güçlü yönleriyle öne çıkaran sistem</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌍 Evren Haritası</h3>
+                <p>Kurgu evreninizi görselleştiren ve organize eden etkileşimli harita araçları</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section 1 -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="content-image">
+                ✨ Yaratıcı Süreç
+            </div>
+            <div class="content-text">
+                <h2>Yaratıcılığınızı Keşfedin</h2>
+                <p>Her yazarın benzersiz bir sesi vardır. Platformumuz, bu sesin en güçlü tonlarını keşfetmenizi sağlar. Kurgu evreninizin derinliklerini keşfedin, karakterlerinizin hikayelerini zenginleştirin ve okuyucularınızla daha güçlü bağlar kurun.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section 2 -->
+    <section class="content-section">
+        <div class="content-container content-reverse">
+            <div class="content-image">
+                🎯 Hedefli Analiz
+            </div>
+            <div class="content-text">
+                <h2>Okuyucu Odaklı Yaklaşım</h2>
+                <p>Yapay zeka sistemimiz, kurgularınızı sadece teknik açıdan değil, gerçek bir okuyucunun gözünden değerlendirin. Hangi sahnelerin daha etkili olduğunu, hangi karakterlerin daha çekici geldiğini öğrenen ve size bu konularda rehberlik yapın.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <h2>Kurgu Dünyasının Öncüleri</h2>
+        <h3>Edebiyat ve teknoloji tutkusu bir araya geldi</h3>
+        <div class="profile-grid">
+            <div class="profile">👑 Tolkien Uzmanı</div>
+            <div class="profile">🤖 AI Geliştirici</div>
+            <div class="profile">📚 Edebiyat Analisti</div>
+            <div class="profile">🎨 UX Tasarımcı</div>
+            <div class="profile">⚙️ Sistem Mimarı</div>
+            <div class="profile">🌟 Topluluk Lideri</div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <h2>Hizmet Paketlerimiz</h2>
+        <h3>Her yazar için uygun çözümler</h3>
+        <div class="card-container">
+            <div class="price-card">
+                <h2>Başlangıç Yazarı</h2>
+                <ul>
+                    <li>✓ Temel yapay zeka analizi</li>
+                    <li>✓ 3 kurgu projesi</li>
+                    <li>✓ Topluluk desteği</li>
+                    <li>✓ Okuyucu geri bildirim sistemi</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h2>Profesyonel Yazar</h2>
+                <ul>
+                    <li>✓ Gelişmiş analiz araçları</li>
+                    <li>✓ Sınırsız proje</li>
+                    <li>✓ Evren haritalama</li>
+                    <li>✓ Karakter gelişim takibi</li>
+                    <li>✓ Öncelikli destek</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h2>Kurgu Evreni Ustası</h2>
+                <ul>
+                    <li>✓ Tüm premium özellikler</li>
+                    <li>✓ Kişisel AI asistanı</li>
+                    <li>✓ Yayımcı bağlantıları</li>
+                    <li>✓ Özel mentorluk</li>
+                    <li>✓ Etkinlik davetleri</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <h3>Merak ettiklerinizin cevapları burada</h3>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3>Yapay zeka sisteminiz nasıl çalışıyor?</h3>
+                <p>Sistemimiz, kurgunuzu farklı okuyucu profillerinden değerlendirerek güçlü ve zayıf yanlarını tespit eder. Ölçeklendirme değil, gözlemleme odaklı bir yaklaşım benimser ve size objektif geri bildirimler sunar.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Kurguların telif hakları nasıl korunuyor?</h3>
+                <p>Tüm kurdularınız size aittir. Platformumuz sadece analiz ve geliştirme amaçlı kullanım yapar, hiçbir şekilde eserlerinizin sahipliğini talep etmez.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Hangi türde kurgular destekleniyor?</h3>
+                <p>Fantastik kurgu, bilim kurgu, tarihsel kurgu, distopya ve daha pek çok türde eser desteklenir. Tolkien'in açtığı yoldan ilham alarak tüm yaratıcı türlere açığız.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-text">
+                <h2>Bizimle İletişime Geçin</h2>
+                <p>Kurgu evreninizi hayata geçirmek için hazır mısınız? Ekibimiz size yardımcı olmak için burada. Sorularınız, önerileriniz veya işbirliği teklifleriniz için bize ulaşın. Birlikte kurgu dünyasının geleceğini şekillendirelim.</p>
+            </div>
+            <div class="contact-map">
+                🗺️ İletişim Haritası
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Kurgu Evrenler</h3>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Misyonumuz</a></li>
+                    <li><a href="#">Ekibimiz</a></li>
+                    <li><a href="#">Kariyer</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Platform</h3>
+                <ul>
+                    <li><a href="#">Özellikler</a></li>
+                    <li><a href="#">Fiyatlandırma</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Güvenlik</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Topluluk</h3>
+                <ul>
+                    <li><a href="#">Forum</a></li>
+                    <li><a href="#">Etkinlikler</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Destek</h3>
+                <ul>
+                    <li><a href="#">Yardım Merkezi</a></li>
+                    <li><a href="#">İletişim</a></li>
+                    <li><a href="#">Gizlilik</a></li>
+                    <li><a href="#">Kullanım Şartları</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Kurgu Evrenler. Tüm hakları saklıdır. Tolkien'den ilhamla, yaratıcılık için.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.8s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
